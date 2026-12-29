@@ -44,8 +44,8 @@ const Signup = () => {
     } catch (err) {
       setError(
         axios.isAxiosError(err)
-          ? err.response?.data?.message ?? "Signup failed"
-          : "Something went wrong"
+          ? (err.response?.data?.message ?? "Signup failed")
+          : "Something went wrong",
       );
     } finally {
       setLoading(false);

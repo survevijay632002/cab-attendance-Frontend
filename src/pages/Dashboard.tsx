@@ -99,8 +99,8 @@ export default function Dashboard() {
       filter === "all"
         ? true
         : filter === "active"
-        ? cab.isActive
-        : !cab.isActive;
+          ? cab.isActive
+          : !cab.isActive;
     return matchesSearch && matchesFilter;
   });
 
