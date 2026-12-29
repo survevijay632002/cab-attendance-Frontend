@@ -68,8 +68,8 @@ const MarkAttendance = () => {
       filter === "all"
         ? true
         : filter === "active"
-          ? cab.isActive
-          : !cab.isActive;
+        ? cab.isActive
+        : !cab.isActive;
 
     return matchesSearch && matchesFilter;
   });

@@ -99,8 +99,8 @@ export default function Dashboard() {
       filter === "all"
         ? true
         : filter === "active"
-          ? cab.isActive
-          : !cab.isActive;
+        ? cab.isActive
+        : !cab.isActive;
     return matchesSearch && matchesFilter;
   });
 
@@ -158,7 +158,9 @@ export default function Dashboard() {
                 }`}
               >
                 <Icon
-                  className={`w-4 h-4 ${isActive ? "text-emerald-600" : "text-gray-400"}`}
+                  className={`w-4 h-4 ${
+                    isActive ? "text-emerald-600" : "text-gray-400"
+                  }`}
                 />
                 {label}
               </button>

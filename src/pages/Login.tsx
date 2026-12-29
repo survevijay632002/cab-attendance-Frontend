@@ -1,19 +1,24 @@
 import React, { useState } from "react";
 import { Car, Mail, Lock, ArrowRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { loginUser } from "../services/userService";
 
 const Login = () => {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    // येथे तुमचे API Authentication लॉजिक येईल
-    // उदा. axios.post('/api/login', { email, password })
-    console.log("Logging in:", email, password);
 
-    // डेमो म्हणून डायरेक्ट डॅशबोर्डवर पाठवत आहोत
+    const res = await loginUser({ email, password });
+    const data = res.data;
+    const userData = data.user ?? data;
+    const name = userData.username ?? userData.name ?? email.split("@")[0];
+
+    login({ name, email: userData.email ?? email }, data.token);
     navigate("/dashboard");
   };
 
@@ -78,7 +83,7 @@ const Login = () => {
         <p className="text-center text-xs text-gray-400 mt-6">
           Don't have an account?{" "}
           <span className="text-emerald-600 font-medium cursor-pointer">
-            Contact Admin
+            <NavLink to="/signup">Signup</NavLink>
           </span>
         </p>
       </div>
